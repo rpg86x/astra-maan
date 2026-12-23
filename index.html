@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060e1e">
+  <meta name="description" content="Bekijk de maan van vandaag, het verlichte deel en de hele maancyclus. Explore the current Moon, its illumination and the lunar calendar in Dutch and English.">
+  <link rel="canonical" href="https://rpg86x.github.io/astra-maan/">
+  <meta property="og:url" content="https://rpg86x.github.io/astra-maan/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Astra Maan · De maan van vandaag">
+  <meta property="og:description" content="Hoeveel van de maan is nu verlicht? Ontdek de actuele maanstand en blader door de interactieve maankalender. Beschikbaar in het Nederlands en Engels.">
+  <meta property="og:image" content="https://rpg86x.github.io/astra-maan/Web/share.jpg">
+  <meta property="og:image:alt" content="Een volle maan met kraters tussen de sterren">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Astra Maan · Actuele maanstand</title>
+  <link rel="icon" type="image/png" href="Web/icon.png">
+  <link rel="apple-touch-icon" href="Web/icon.png">
+  <link rel="preload" href="Web/moon.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="Web/sky.css">
+  <script defer src="Web/phase.js"></script>
+  <script defer src="Web/moon.js"></script>
+  <script defer src="Web/app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true"><defs>
+  <symbol id="brand" viewBox="0 0 42 42"><path d="M25 5a16.8 16.8 0 1 0 12 20A15 15 0 0 1 25 5Z" fill="currentColor" stroke="none"/><path stroke="none" fill="currentColor" d="M32 6Q32.5 13 39 13Q32.5 14 32 21Q31 14 24 13Q31 12 32 6M22 18Q22.5 21 25.5 21.5Q22.5 22 22 25Q21.5 22 18.5 21.5Q21.5 21 22 18"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.4"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="still" viewBox="0 0 24 24"><path stroke-width="2.5" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></symbol>
+  <symbol id="agenda" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.05m4 0h.05m4 0h.05M8 17.5h.05m4 0h.05"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 2 8M4 4v6h6"/></symbol>
+</defs></svg>
+<main id="stage">
+  <div id="sky" aria-hidden="true"></div>
+  <header>
+    <div class="wordmark"><svg><use href="#brand"/></svg>Astra Maan</div>
+    <nav aria-label="Menu">
+      <a class="support" href="https://urbantechmonk.gumroad.com/coffee" target="_blank" rel="noopener noreferrer"><svg><use href="#cup"/></svg><span data-i="donate">Doneer</span></a>
+      <a class="mac" href="Downloads/Astra-Maan-1.0-macOS.zip" download><svg><use href="#download"/></svg>macOS</a>
+      <div class="languages" role="group" aria-label="Taal / Language"><button lang="nl" data-lang="nl" aria-pressed="true">NL</button><button lang="en" data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="icon" id="motion" aria-label="Animatie pauzeren"><svg><use href="#still"/></svg></button>
+      <button class="icon" id="about" aria-label="Over Astra Maan"><svg><use href="#info"/></svg></button>
+      <button class="icon" id="full" aria-label="Volledig scherm"><svg><use href="#expand"/></svg></button>
+    </nav>
+  </header>
+  <section class="view">
+    <div class="visual" id="visual">
+      <div class="orbit"><canvas id="disc" role="img" aria-label="Maan"></canvas></div>
+      <p id="loadError" hidden></p>
+    </div>
+    <article>
+      <div id="dateline">
+        <button id="now" aria-pressed="true"><i></i><span data-i="now">Nu</span></button>
+        <button id="pick" aria-haspopup="dialog"><time id="stamp"></time><svg><use href="#agenda"/></svg></button>
+      </div>
+      <h1 id="phase" aria-live="polite"></h1>
+      <dl>
+        <div><dt data-i="lit">Verlicht</dt><dd id="light"></dd></div>
+        <div><dt data-i="age">Maanleeftijd</dt><dd id="age"></dd></div>
+        <div><dt data-i="distance">Afstand</dt><dd id="distance"></dd></div>
+      </dl>
+      <button id="next"><span id="nextName"></span><span id="count"></span><svg><use href="#arrow"/></svg></button>
+    </article>
+  </section>
+  <section class="cycle" aria-label="Maancyclus" id="cycle">
+    <button class="step" id="previous"><svg><use href="#left"/></svg></button>
+    <div id="rail"><div class="rule"></div><div id="marker"></div><div id="points"></div></div>
+    <button class="step" id="following"><svg><use href="#right"/></svg></button>
+  </section>
+  <div class="small-links">
+    <a href="https://urbantechmonk.gumroad.com/coffee" target="_blank" rel="noopener noreferrer"><svg><use href="#cup"/></svg><span data-i="donate"></span></a>
+    <a href="Downloads/Astra-Maan-1.0-macOS.zip" download><svg><use href="#download"/></svg>macOS</a>
+    <a href="https://github.com/rpg86x/astra-maan/">GitHub</a>
+  </div>
+  <noscript>Schakel JavaScript in voor de actuele maanstand. Enable JavaScript to see the current Moon.</noscript>
+</main>
+<dialog id="calendar" aria-labelledby="monthLabel">
+  <button class="icon close"><svg><use href="#cross"/></svg></button>
+  <h2 data-i="calendar">Maankalender</h2>
+  <div class="month"><button id="back" class="icon"><svg><use href="#left"/></svg></button><h3 id="monthLabel" aria-live="polite"></h3><button class="icon" id="forward"><svg><use href="#right"/></svg></button></div>
+  <div id="grid"></div>
+  <div class="cal-foot"><span id="calTime"></span><button id="today"><svg><use href="#return"/></svg><span data-i="toNow"></span></button></div>
+</dialog>
+<dialog id="information" aria-labelledby="title">
+  <button class="icon close"><svg><use href="#cross"/></svg></button>
+  <h2 id="title" data-i="about">Over Astra Maan</h2>
+  <p data-i="explain"></p>
+  <div id="dates"></div>
+  <p id="interval"></p>
+  <p data-i="directions"></p>
+  <p class="notes" data-i="shortcuts"></p>
+  <div class="sources"><a href="https://svs.gsfc.nasa.gov/4720/" target="_blank" rel="noopener">NASA SVS · LROC</a> · <a href="https://aa.usno.navy.mil/data/MoonPhases" target="_blank" rel="noopener">USNO</a> · <a href="https://github.com/rpg86x/astra-maan/">GitHub</a></div>
+  <p class="notes" data-i="downloadNote"></p>
+  <div class="actions">
+    <a href="Downloads/Astra-Maan-1.0-macOS.zip" download><svg><use href="#download"/></svg>macOS 1.0</a>
+    <a href="https://urbantechmonk.gumroad.com/coffee" target="_blank" rel="noopener noreferrer"><svg><use href="#cup"/></svg><span data-i="coffee"></span></a>
+  </div>
+</dialog>
+</body>
+</html>

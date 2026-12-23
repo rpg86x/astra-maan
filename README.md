@@ -1,18 +1,28 @@
 <div align="center">
 
-# Astra Maan 1.0
+# Astra Maan
 
-**Schermbeveiliging voor macOS · Moon screen saver for macOS**
+**[Bekijk de actuele maan](https://rpg86x.github.io/astra-maan/?lang=nl) · [See the Moon now](https://rpg86x.github.io/astra-maan/?lang=en)**
+
+Interactieve maankalender en schermbeveiliging · Interactive lunar calendar and screen saver
 
 [**Download voor Mac / Download for Mac**](https://github.com/rpg86x/astra-maan/raw/refs/heads/main/Downloads/Astra-Maan-1.0-macOS.zip) · [Nederlands](#nederlands) · [English](#english) · [☕ Gumroad](https://urbantechmonk.gumroad.com/coffee)
 
 ![Astra Maan · Bewegende volle maan tussen de sterren / A full moon drifting among the stars](Preview/astra-maan.gif)
 
-macOS 13+  ·  Apple silicon & Intel  ·  NL / EN  ·  Offline
+Mac 1.0  ·  macOS 13+  ·  Apple silicon & Intel  ·  NL / EN  ·  Offline
 
 </div>
 
 ## Nederlands
+
+### [Actuele maanstand op het web](https://rpg86x.github.io/astra-maan/?lang=nl)
+
+De webversie berekent elke minuut de maanfase, het verlichte deel, de tijd sinds nieuwe maan en de afstand van de aarde tot de maan. Klik op de datum voor de kalender, op een maantje voor de bijbehorende fase of op **Terug naar nu** om de actuele maan te volgen. Je ziet de lokale tijd van je apparaat. De berekening gebeurt in de browser, zonder locatiegegevens.
+
+Met **F** open je de schermvullende weergave. Na vijf seconden verdwijnen de bediening en de tekst. Beweeg je muis of tik op het scherm om ze terug te halen.
+
+### Mac-versie 1.0
 
 Een volle maan zweeft in een kleine ellips voor een stille sterrenhemel. Elke ronde duurt 2,4 seconden. De animatie herhaalt zich zolang je wilt.
 
@@ -33,6 +43,14 @@ Geniet je van de maan? [Trakteer me op een koffie via Gumroad](https://urbantech
 
 ## English
 
+### [Current Moon phase on the web](https://rpg86x.github.io/astra-maan/?lang=en)
+
+The web edition calculates the phase, illuminated fraction, time since new Moon and Earth–Moon distance every minute. Select the date to open the calendar, a Moon on the timeline to view that phase or **Back to now** to follow the current Moon. All times use your device’s time zone. Calculations run locally in your browser without requesting your location.
+
+Press **F** for full screen. Controls and text fade out after five seconds. Move the pointer or tap the screen to bring them back.
+
+### Mac version 1.0
+
 A full moon traces a small ellipse against a still star field. Each orbit takes 2.4 seconds and repeats for as long as you like.
 
 ### Getting started
@@ -49,6 +67,33 @@ The interface follows your macOS language preferences. Select **NL** or **EN** t
 The download is ad hoc signed and has not been notarized by Apple. macOS may block it on first launch. You can also [build it from source](#bouwen--build).
 
 Enjoy the view? [Buy me a coffee on Gumroad](https://urbantechmonk.gumroad.com/coffee). Donations are optional.
+
+## Web
+
+| Toets / Key | Nederlands | English |
+| --- | --- | --- |
+| ← → | Een dag terug of vooruit | Previous or next day |
+| K | Maankalender | Moon calendar |
+| N | Terug naar nu | Back to now |
+| F | Volledig scherm | Full screen |
+| P | Animatie pauzeren of hervatten | Pause or resume motion |
+| I | Informatie en volgende fasen | Information and upcoming phases |
+| T | Taal wisselen | Switch language |
+
+**Berekening** · De maan staat met het noorden boven. De fase en de afstand gelden voor het middelpunt van de aarde. Het beeld simuleert geen plaatselijke hemelhoogte, libratie of verduisteringen. De tijdstippen van de hoofdfasen zijn benaderingen, afgerond op de minuut.
+
+**Calculation** · The view has lunar north at the top. Phase and distance are geocentric. The illustration omits local sky orientation, libration and eclipses. Primary phase times are estimates rounded to the nearest minute.
+
+[US Naval Observatory](https://aa.usno.navy.mil/data/MoonPhases) · [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) · [Berekening / Calculation](Web/phase.js) · [Referentietests / Reference tests](Tests/phase.test.js)
+
+Lokaal testen / Local testing
+
+```sh
+node --test Tests/phase.test.js
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+[Open in je browser / Open in your browser](http://127.0.0.1:8000/) · GitHub Pages · `gh-pages` · `/ (root)`
 
 ## Bouwen / Build
 
@@ -68,5 +113,5 @@ sh Tests/check.sh
 [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720/) · Ernie Wright, NASA Scientific Visualization Studio<br>
 Lunar Reconnaissance Orbiter Camera · NASA/GSFC/Arizona State University
 
-De sterrenhemel en het reliëf zijn artistieke weergaven. De maan blijft in deze versie vol.<br>
-The star field and relief are artistic renderings. This version always shows a full moon.
+De sterrenhemel en het reliëf zijn artistieke weergaven. De Mac-download van versie 1.0 toont de volle maan.<br>
+The star field and relief are artistic renderings. The version 1.0 Mac download shows a full Moon.
